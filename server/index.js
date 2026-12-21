@@ -14,7 +14,11 @@ app.use(express.static(path.join(root, "public")));
 const client = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null;
 
 app.get("/api/status", (_req, res) => {
-  res.json({ ready: Boolean(client), model: process.env.OPENAI_MODEL || "gpt-4.1-mini" });
+  res.json({
+    ready: Boolean(client),
+    model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim())
+  });
 });
 
 app.post("/api/chat", async (req, res) => {
