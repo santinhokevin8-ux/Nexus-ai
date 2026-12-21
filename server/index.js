@@ -34,8 +34,15 @@ app.post("/api/chat", async (req, res) => {
     });
     res.json({ reply:response.choices?.[0]?.message?.content || "Je n'ai pas pu produire de réponse." });
   } catch (error) {
-    console.error("NEXUS API error:", error?.message || error);
-    res.status(500).json({ error:"Erreur du moteur IA. Vérifiez la configuration et réessayez." });
+    const status = Number(error?.status) || 500;
+    const code = String(error?.code || error?.type || "unknown").slice(0, 100);
+    console.error("NEXUS API error:", { status, code, message: error?.message || "unknown" });
+    let hint = "Vérifiez la clé API, la facturation et l'accès au modèle dans le compte OpenAI API.";
+    if (status === 401) hint = "La clé API est refusée ou invalide. Créez une nouvelle clé API et remplacez OPENAI_API_KEY dans Render.";
+    else if (status === 429) hint = "Limite ou quota API atteint. Vérifiez la facturation et les limites du projet OpenAI API.";
+    else if (status === 403) hint = "Le projet API n'a pas l'autorisation d'utiliser cette ressource ou ce modèle.";
+    else if (status === 404) hint = "Le modèle demandé n'est pas disponible pour ce projet API.";
+    res.status(500).json({ error: "Échec OpenAI — HTTP " + status + " — " + code + ". " + hint });
   }
 });
 app.get("*", (_req,res)=>res.sendFile(path.join(root,"public","index.html")));
