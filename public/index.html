@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b16"><meta name="description" content="NEXUS AI, votre assistant intelligent et adaptable.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<title>NEXUS AI</title></head><body>
+<div class="shell"><aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-mark">N</div><div><b>NEXUS</b><small>AI / PERSONAL</small></div></div>
+<button class="new-chat" id="newChat">＋ Nouvelle conversation</button><div class="side-label">ESPACE</div>
+<button class="side-link active">◈ &nbsp; Assistant</button><button class="side-link" id="memoryNav">▤ &nbsp; Mémoire</button><button class="side-link" id="settingsNav">⚙ &nbsp; Paramètres</button>
+<div class="side-bottom"><span class="status-dot"></span> Interface prête <small id="engineState">Vérification du moteur…</small></div></aside>
+<main class="main"><header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button><div class="top-title"><span class="orb"></span><b>NEXUS AI</b><span class="version">v1.0</span></div><button class="icon-btn" id="clearChat" title="Effacer la conversation">↺</button></header>
+<section class="chat" id="chat"><div class="welcome" id="welcome"><div class="hero-orb"><div class="hero-core">N</div></div><div class="eyebrow">VOTRE ESPACE INTELLIGENT</div><h1>Bonjour.<br><span>Je suis NEXUS.</span></h1><p>Un assistant adaptable pour explorer les idées, résoudre des problèmes et construire vos projets.</p>
+<div class="suggestions"><button class="suggestion" data-prompt="Aide-moi à organiser un projet de A à Z."><span>✦</span><b>Organiser un projet</b><small>Transformer une idée en plan d'action</small></button><button class="suggestion" data-prompt="Apprends-moi quelque chose de fascinant aujourd'hui."><span>⌘</span><b>Apprendre</b><small>Explorer un nouveau sujet</small></button><button class="suggestion" data-prompt="Aide-moi à écrire un programme simple et explique-le."><span>⟨/⟩</span><b>Programmer</b><small>Créer et comprendre du code</small></button></div></div></section>
+<div class="composer-wrap"><form class="composer" id="composer"><textarea id="message" rows="1" placeholder="Écrivez à NEXUS AI…" aria-label="Votre message"></textarea><button class="send" id="sendBtn" type="submit" aria-label="Envoyer">↑</button></form><div class="fineprint">NEXUS AI peut se tromper. Vérifiez les informations importantes.</div></div></main></div>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal"><button class="modal-close" id="closeModal">×</button><div class="eyebrow">PERSONNALISATION</div><h2 id="modalTitle">Paramètres</h2><p id="modalDescription">Personnalisez votre espace NEXUS.</p>
+<label class="toggle-row"><span><b>Mémoire locale</b><small>Conserver l'historique sur cet appareil.</small></span><input type="checkbox" id="memoryToggle" checked></label>
+<label class="toggle-row"><span><b>Style de réponse</b><small>Une communication claire et adaptable.</small></span><select id="styleSelect"><option value="adaptive">Adaptable</option><option value="concise">Concis</option><option value="detailed">Détaillé</option></select></label><button class="save-btn" id="saveSettings">Enregistrer</button></section></div>
+<script src="/app.js"></script></body></html>
