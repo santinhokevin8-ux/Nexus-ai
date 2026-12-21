@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagnostic NEXUS</title>
+<style>body{margin:0;padding:24px;background:#0b1020;color:#eef;font:16px system-ui}main{max-width:620px;margin:30px auto}button{padding:14px 18px;border:0;border-radius:10px;background:#75e3ed;color:#07111d;font-weight:700;font-size:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#18233a;padding:16px;border-radius:10px;min-height:100px}small{color:#aab8d2}</style></head>
+<body><main><h1>NEXUS — diagnostic</h1><p>Cette page vérifie séparément le JavaScript et la connexion au moteur IA.</p>
+<p id="js">Chargement du test JavaScript…</p><p id="status">Vérification du serveur…</p>
+<button id="test" type="button">Tester la réponse de NEXUS</button><pre id="result">En attente du test.</pre><small>Ne colle aucune clé API ici.</small></main>
+<script>
+(function(){
+ const js=document.getElementById("js"),status=document.getElementById("status"),result=document.getElementById("result"),button=document.getElementById("test");
+ js.textContent="JavaScript actif : OUI";
+ button.addEventListener("click",async function(){
+  button.disabled=true;result.textContent="Test en cours…";
+  try{
+   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"Réponds uniquement par le mot OK."}]}),cache:"no-store"});
+   const data=await response.json().catch(()=>({error:"Réponse serveur illisible"}));
+   result.textContent="HTTP "+response.status+"\n"+(data.reply||data.error||JSON.stringify(data));
+  }catch(error){result.textContent="Échec réseau : "+error.message}
+  finally{button.disabled=false}
+ });
+ fetch("/api/status",{cache:"no-store"}).then(r=>r.json()).then(s=>status.textContent="Serveur joignable : OUI · clé configurée : "+(s.ready?"OUI":"NON")+" · modèle : "+s.model).catch(e=>status.textContent="Serveur joignable : NON · "+e.message);
+})();
+</script></body></html>
