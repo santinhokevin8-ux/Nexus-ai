@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b16"><title>NEXUS IMAGE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b16;color:#f4f6ff;font:16px system-ui,-apple-system,sans-serif;padding:22px}main{max-width:760px;margin:20px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#75e3ed}h1{font-size:clamp(30px,7vw,46px);margin:28px 0 8px}p{color:#aab4ca;line-height:1.55}.panel{background:#11182a;border:1px solid #2a3855;border-radius:18px;padding:20px;margin-top:24px}label{display:block;font-weight:650;margin-bottom:10px}textarea{width:100%;min-height:130px;resize:vertical;border-radius:12px;padding:14px;background:#080f20;color:#fff;border:1px solid #344360;font:inherit}button{margin-top:14px;padding:13px 18px;border:0;border-radius:11px;background:linear-gradient(120deg,#62dce7,#9a8cff);color:#07111d;font-weight:750;font-size:16px}button:disabled{opacity:.55}#status{min-height:26px;margin-top:14px;color:#c6d2e8}img{display:block;width:100%;height:auto;border-radius:14px;margin-top:18px}small{color:#8996b0}.examples{font-size:13px;color:#aab4ca}
+</style></head><body><main>
+<div class="top"><b>◈ NEXUS AI</b><a href="/">← Retour à l'assistant</a></div>
+<h1>NEXUS IMAGE</h1><p>Crée des visuels glamour, romantiques et artistiques mettant en scène des adultes. Les images sexuelles explicites et la nudité génitale ne sont pas prises en charge.</p>
+<section class="panel"><label for="prompt">Décris l'image que tu souhaites créer</label><textarea id="prompt" maxlength="1500" placeholder="Exemple : portrait glamour d'une femme adulte en robe de soirée rouge, lumière cinématographique, décor élégant…"></textarea>
+<button id="generate" type="button">Créer une image</button><div id="status" role="status" aria-live="polite"></div><img id="output" alt="Image créée par NEXUS" hidden><p class="examples">Conseil : précise le style, les couleurs, l'éclairage et le décor. N'ajoute aucune donnée personnelle sensible.</p></section>
+</main><script>
+const button=document.getElementById("generate"),prompt=document.getElementById("prompt"),status=document.getElementById("status"),output=document.getElementById("output");
+button.addEventListener("click",async()=>{
+ const text=prompt.value.trim();if(!text){status.textContent="Écris d'abord une description.";return}
+ button.disabled=true;output.hidden=true;status.textContent="NEXUS prépare ton image…";
+ try{
+  const response=await fetch("/api/images",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:text})});
+  const data=await response.json().catch(()=>({error:"Réponse serveur illisible."}));
+  if(!response.ok)throw new Error(data.error||"Erreur "+response.status);
+  output.src=data.image;output.hidden=false;status.textContent="Image créée !";
+ }catch(error){status.textContent=error.message||"Une erreur est survenue."}
+ finally{button.disabled=false}
+});
+</script></body></html>
